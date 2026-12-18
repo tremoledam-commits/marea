@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marea</title>
+<meta name="theme-color" content="#170b1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a href="#home" class="brand" aria-label="Inicio"><img src="icon.svg" alt=""> Marea</a>
+  <span id="net" hidden>Sin conexión · solo música descargada</span>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<section id="mini" hidden>
+  <div class="bar"><i id="miniProg"></i></div>
+  <button id="miniOpen" class="mini-info" aria-label="Abrir reproductor">
+    <img id="miniArt" alt="">
+    <span><b id="miniTitle"></b><small id="miniArtist"></small></span>
+  </button>
+  <button id="miniLike" class="icon" aria-label="Me gusta"></button>
+  <button id="miniPlay" class="icon big" aria-label="Reproducir"></button>
+</section>
+
+<nav id="tabs">
+  <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a>
+  <a href="#search" data-t="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Buscar</a>
+  <a href="#library" data-t="library"><svg viewBox="0 0 24 24"><path d="M4 3h3v18H4zM9.5 3h3v18h-3zM15 4.2l2.9-.8 4.6 17-2.9.8z"/></svg>Tu música</a>
+</nav>
+
+<section id="player" hidden aria-label="Reproductor">
+  <div class="p-head">
+    <button id="pClose" class="icon" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <small id="pFrom">Reproduciendo</small>
+    <button id="pMore" class="icon" aria-label="Más opciones"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  </div>
+  <img id="pArt" alt="">
+  <div class="p-meta">
+    <div><h2 id="pTitle"></h2><a id="pArtist"></a></div>
+    <button id="pLike" class="icon" aria-label="Me gusta"></button>
+  </div>
+  <input id="pSeek" type="range" min="0" max="1000" value="0" aria-label="Posición">
+  <div class="p-time"><span id="pCur">0:00</span><span id="pDur">0:00</span></div>
+  <div class="p-ctl">
+    <button id="pShuf" class="icon" aria-label="Aleatorio"><svg viewBox="0 0 24 24"><path d="M3 17h3.5l9-10H21M3 7h3.5l2.6 2.9M21 17h-5.5l-2.6-2.9M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="pPrev" class="icon" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9 12z"/></svg></button>
+    <button id="pPlay" class="icon play" aria-label="Reproducir"></button>
+    <button id="pNext" class="icon" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5v14l11-7z"/></svg></button>
+    <button id="pRep" class="icon" aria-label="Repetir"><svg viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><em id="rep1">1</em></button>
+  </div>
+  <h3 class="q-h">A continuación</h3>
+  <ol id="queue"></ol>
+</section>
+
+<div id="sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+<audio id="audio" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>
